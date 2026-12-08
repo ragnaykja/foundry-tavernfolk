@@ -3,18 +3,19 @@ import { MODULE_ID } from "./util.mjs";
 /**
  * Fields indexed from every selected Item compendium. All lookups are done through these
  * language-independent fields (identifiers, base items), so translated compendiums (e.g. Babele) work too.
+ *
+ * Only whole top-level system objects are requested: dnd5e already indexes "system.source", and asking the
+ * server for a sub-path of an already indexed field ("system.source.rules") makes Foundry v14 fail the whole
+ * index request.
  */
 const INDEX_FIELDS = [
   "system.identifier",
   "system.classIdentifier",
-  "system.source.rules",
-  "system.source.book",
-  "system.type.value",
-  "system.type.subtype",
-  "system.type.baseItem",
+  "system.source",
+  "system.type",
   "system.rarity",
   "system.level",
-  "system.spellcasting.progression"
+  "system.spellcasting"
 ];
 
 const RELEVANT_TYPES = new Set([
@@ -159,16 +160,25 @@ export class Library {
    * @returns {Promise<string|null>} The UUID of the item.
    */
   async findGear(key) {
-    const isMundane = e => !e.rarity || (e.rarity === "common");
-    const matches = this.gear.filter(e => (e.baseItem === key)
-      || ((e.type === "consumable") && (e.typeValue === "ammo") && (e.subtype === key)));
-    const best = matches.find(isMundane) ?? null;
+    // 1. The system's canonical item for this base item, if it is part of the selected content.
+    const cfg = CONFIG.DND5E;
+    const canonical = cfg.weaponIds?.[key] ?? cfg.armorIds?.[key] ?? cfg.shieldIds?.[key] ?? cfg.ammoIds?.[key] ?? null;
+    if ( canonical && this.byUuid.has(canonical) ) return canonical;
+
+    // 2. A non-magical item of that base type whose identifier names it ("longsword", "chain-mail", "arrows").
+    //    Many magic items (Sun Blade, Staff of Fire...) share the base item, so the identifier is what counts.
+    const norm = s => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const wanted = norm(key);
+    const best = this.gear
+      .filter(e => !e.rarity && ((e.baseItem === key)
+        || ((e.type === "consumable") && (e.typeValue === "ammo") && (e.subtype === key))))
+      .filter(e => norm(e.identifier).includes(wanted) || wanted.includes(norm(e.identifier)))
+      .sort((a, b) => (norm(a.identifier) === wanted ? -1 : 0) - (norm(b.identifier) === wanted ? -1 : 0)
+        || (a.identifier.length - b.identifier.length))[0];
     if ( best ) return best.uuid;
 
-    // Fall back to the system's canonical items.
-    const cfg = CONFIG.DND5E;
-    const uuid = cfg.weaponIds?.[key] ?? cfg.armorIds?.[key] ?? cfg.shieldIds?.[key] ?? cfg.ammoIds?.[key] ?? null;
-    if ( uuid && (await fromUuid(uuid)) ) return uuid;
+    // 3. Fall back to the canonical item even if its compendium is not selected.
+    if ( canonical && (await fromUuid(canonical)) ) return canonical;
     return null;
   }
 
@@ -181,7 +191,7 @@ export class Library {
 
   /** Summary of what a pack contains, used in the settings dialog. */
   static async describePack(pack) {
-    const index = await pack.getIndex({ fields: ["system.source.rules"] });
+    const index = await pack.getIndex({ fields: ["system.source"] });
     const counts = {};
     const rules = new Set();
     for ( const e of index ) {

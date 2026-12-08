@@ -17,14 +17,18 @@
     "Volk": {
       "Title": "Folk",
       "Intro": "Simple, randomly rolled NPCs to fill a room: innkeepers, guests, merchants, guards and more.",
-      "Create": "Create folk"
+      "Create": "Create folk",
+      "Short": "Innkeepers, guests, merchants …",
+      "CreateN": "Create {count} × folk"
     },
     "Combat": {
       "Title": "Combat-Ready",
       "Intro": "Fight-ready NPCs with class, subclass, level, features, spells and gear from your compendiums.",
       "Create": "Create fighters",
       "RandomLevel": "Random (1–10)",
-      "Hint": "Level-ups run automatically through the dnd5e advancement system. High levels may take a few seconds."
+      "Hint": "Level-ups run automatically through the dnd5e advancement system. High levels may take a few seconds.",
+      "Short": "Class, level, spells, gear",
+      "CreateN": "Create {count} × fighters"
     },
     "Field": {
       "Count": "Count",
@@ -132,6 +136,11 @@
         "Name": "Open sheet",
         "Hint": "Open the sheet when exactly one NPC was created."
       }
-    }
+    },
+    "Subtitle": "NPCs at the push of a button",
+    "RulesTooltip": "Active rules version – only matching content is used",
+    "MoreOptions": "More options",
+    "Recent": "Recently created",
+    "ClearRecent": "Clear"
   }
 }

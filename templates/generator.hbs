@@ -1,142 +1,225 @@
-<div class="tf-generator">
-  <nav class="tf-tabs">
-    <button type="button" data-action="tab" data-tab="volk"><i class="fa-solid fa-people-group"></i> {{localize "TAVERNFOLK.Tabs.Volk"}}</button>
-    <button type="button" data-action="tab" data-tab="combat"><i class="fa-solid fa-khanda"></i> {{localize "TAVERNFOLK.Tabs.Combat"}}</button>
+<div class="tf-app">
+
+  {{!-- ===================== HEADER ===================== --}}
+  <header class="tf-header">
+    <div class="tf-logo"><i class="fa-solid fa-beer-mug-empty"></i></div>
+    <div class="tf-heading">
+      <h1>Tavernfolk</h1>
+      <p>{{localize "TAVERNFOLK.Subtitle"}}</p>
+    </div>
+    <span class="tf-badge" data-tooltip="{{localize 'TAVERNFOLK.RulesTooltip'}}"><i class="fa-solid fa-book-open"></i> {{rules}}</span>
+    {{#if isGM}}
+    <button type="button" class="tf-icon-btn" data-action="openSettings" data-tooltip="{{localize 'TAVERNFOLK.Settings.Packs.Label'}}">
+      <i class="fa-solid fa-sliders"></i>
+    </button>
+    {{/if}}
+  </header>
+
+  {{!-- ===================== MODE SWITCH ===================== --}}
+  <nav class="tf-modes">
+    <button type="button" class="tf-mode volk {{#if isVolk}}active{{/if}}" data-action="mode" data-mode="volk">
+      <i class="fa-solid fa-people-group"></i>
+      <span class="tf-mode-text">
+        <strong>{{localize "TAVERNFOLK.Tabs.Volk"}}</strong>
+        <small>{{localize "TAVERNFOLK.Volk.Short"}}</small>
+      </span>
+    </button>
+    <button type="button" class="tf-mode combat {{#if isCombat}}active{{/if}}" data-action="mode" data-mode="combat">
+      <i class="fa-solid fa-khanda"></i>
+      <span class="tf-mode-text">
+        <strong>{{localize "TAVERNFOLK.Tabs.Combat"}}</strong>
+        <small>{{localize "TAVERNFOLK.Combat.Short"}}</small>
+      </span>
+    </button>
   </nav>
 
-  <p class="tf-rules">
-    <i class="fa-solid fa-book"></i> {{rules}}
-    {{#if isGM}}<a data-action="openSettings"><i class="fa-solid fa-gear"></i></a>{{/if}}
-  </p>
+  <div class="tf-body {{#if isCombat}}is-combat{{else}}is-volk{{/if}}">
 
-  {{!-- ===================== VOLK ===================== --}}
-  <section data-tab-content="volk">
-    <p class="hint">{{localize "TAVERNFOLK.Volk.Intro"}}</p>
+    {{#if isVolk}}
+    {{!-- ===================== VOLK ===================== --}}
+    <section class="tf-card">
+      <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Scene"}}</h2>
+      <div class="tf-scenes">
+        {{#each scenes}}
+        <button type="button" class="tf-chip-tile {{#if active}}active{{/if}}" data-action="set" data-field="volk.scene" data-value="{{value}}">
+          <i class="fa-solid {{icon}}"></i>
+          <span>{{label}}</span>
+        </button>
+        {{/each}}
+      </div>
+    </section>
 
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Count"}}</label>
-      <input type="number" name="volk.count" value="5" min="1" max="100" step="1">
-    </div>
+    <section class="tf-card tf-row">
+      <div class="tf-field">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Count"}}</h2>
+        <div class="tf-stepper">
+          <button type="button" data-action="step" data-field="volk.count" data-delta="-1" data-min="1" data-max="100"><i class="fa-solid fa-minus"></i></button>
+          <input type="number" data-bind="volk.count" value="{{state.volk.count}}" min="1" max="100">
+          <button type="button" data-action="step" data-field="volk.count" data-delta="1" data-min="1" data-max="100"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+      <div class="tf-field">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Gender"}}</h2>
+        <div class="tf-segmented">
+          {{#each volkGenders}}
+          <button type="button" class="{{#if active}}active{{/if}}" data-action="set" data-field="{{field}}" data-value="{{value}}" data-tooltip="{{label}}">
+            <i class="fa-solid {{icon}}"></i>
+          </button>
+          {{/each}}
+        </div>
+      </div>
+    </section>
 
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Scene"}}</label>
-      <select name="volk.scene">
-        {{#each scenes}}<option value="{{value}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Occupation"}}</label>
-      <select name="volk.occupation">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        {{#each occupations}}<option value="{{value}}" data-scenes="{{scenes}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Species"}}</label>
-      <select name="volk.species">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        {{#each volkSpecies}}<option value="{{value}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Gender"}}</label>
-      <select name="volk.gender">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        <option value="m">{{localize "TAVERNFOLK.Gender.m"}}</option>
-        <option value="f">{{localize "TAVERNFOLK.Gender.f"}}</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Disposition"}}</label>
-      <select name="volk.disposition">
-        {{#each dispositions}}<option value="{{value}}" {{#if (eq value @root.neutral)}}selected{{/if}}>{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <button type="button" class="tf-create" data-action="createVolk">
-      <i class="fa-solid fa-dice"></i> {{localize "TAVERNFOLK.Volk.Create"}}
-    </button>
-  </section>
-
-  {{!-- ===================== KAMPF-READY ===================== --}}
-  <section data-tab-content="combat" hidden>
-    <p class="hint">{{localize "TAVERNFOLK.Combat.Intro"}}</p>
-
-    {{#if hasClasses}}
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Count"}}</label>
-      <input type="number" name="combat.count" value="1" min="1" max="20" step="1">
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Class"}}</label>
-      <select name="combat.class">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        {{#each classes}}<option value="{{value}}" data-identifier="{{identifier}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Subclass"}}</label>
-      <select name="combat.subclass">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        <option value="none">{{localize "TAVERNFOLK.None"}}</option>
-        {{#each subclasses}}<option value="{{value}}" data-class="{{classIdentifier}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Level"}}</label>
-      <select name="combat.level">
-        <option value="random">{{localize "TAVERNFOLK.Combat.RandomLevel"}}</option>
-        {{#each levels}}<option value="{{this}}" {{#if (eq this 5)}}selected{{/if}}>{{this}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Species"}}</label>
-      <select name="combat.species">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        {{#each species}}<option value="{{value}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Background"}}</label>
-      <select name="combat.background">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        <option value="none">{{localize "TAVERNFOLK.None"}}</option>
-        {{#each backgrounds}}<option value="{{value}}">{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Gender"}}</label>
-      <select name="combat.gender">
-        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
-        <option value="m">{{localize "TAVERNFOLK.Gender.m"}}</option>
-        <option value="f">{{localize "TAVERNFOLK.Gender.f"}}</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>{{localize "TAVERNFOLK.Field.Disposition"}}</label>
-      <select name="combat.disposition">
-        {{#each dispositions}}<option value="{{value}}" {{#if (eq value @root.hostile)}}selected{{/if}}>{{label}}</option>{{/each}}
-      </select>
-    </div>
-
-    <p class="hint">{{localize "TAVERNFOLK.Combat.Hint"}}</p>
-
-    <button type="button" class="tf-create" data-action="createCombat">
-      <i class="fa-solid fa-shield-halved"></i> {{localize "TAVERNFOLK.Combat.Create"}}
-    </button>
-    {{else}}
-    <p class="tf-warning">{{localize "TAVERNFOLK.Notify.NoClasses"}}</p>
+    <details class="tf-card tf-details" {{#if state.ui.detailsOpen}}open{{/if}}>
+      <summary><i class="fa-solid fa-chevron-right"></i> {{localize "TAVERNFOLK.MoreOptions"}}</summary>
+      <div class="tf-grid-2">
+        <label class="tf-field">
+          <span class="tf-label">{{localize "TAVERNFOLK.Field.Occupation"}}</span>
+          <select data-bind="volk.occupation">
+            <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+            {{#each occupations}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="tf-field">
+          <span class="tf-label">{{localize "TAVERNFOLK.Field.Species"}}</span>
+          <select data-bind="volk.species">
+            <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+            {{#each volkSpecies}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+      </div>
+      <div class="tf-field">
+        <span class="tf-label">{{localize "TAVERNFOLK.Field.Disposition"}}</span>
+        <div class="tf-pills">
+          {{#each volkDispositions}}
+          <button type="button" class="tf-pill {{css}} {{#if active}}active{{/if}}" data-action="set" data-field="{{field}}" data-value="{{value}}"><span class="tf-dot"></span>{{label}}</button>
+          {{/each}}
+        </div>
+      </div>
+    </details>
     {{/if}}
-  </section>
+
+    {{#if isCombat}}
+    {{!-- ===================== KAMPF-READY ===================== --}}
+    {{#if hasClasses}}
+    <section class="tf-card">
+      <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Class"}} <span class="tf-label-value">{{selectedClassName}}</span></h2>
+      <div class="tf-classes">
+        {{#each classes}}
+        <button type="button" class="tf-class {{#if active}}active{{/if}}" data-action="set" data-field="combat.classUuid" data-value="{{value}}" data-tooltip="{{label}}">
+          {{#if img}}<img src="{{img}}" alt="">{{else}}<i class="fa-solid {{icon}}"></i>{{/if}}
+          <span>{{label}}</span>
+        </button>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="tf-card tf-level {{#if state.combat.randomLevel}}is-random{{/if}}">
+      <div class="tf-level-head">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Level"}}</h2>
+        <button type="button" class="tf-toggle {{#if state.combat.randomLevel}}active{{/if}}" data-action="toggleRandomLevel">
+          <i class="fa-solid fa-dice"></i> {{localize "TAVERNFOLK.Combat.RandomLevel"}}
+        </button>
+      </div>
+      <div class="tf-level-body">
+        <span class="tf-level-value">{{levelLabel}}</span>
+        <input type="range" min="1" max="20" step="1" value="{{state.combat.level}}" {{#if state.combat.randomLevel}}disabled{{/if}}>
+      </div>
+    </section>
+
+    <section class="tf-card tf-grid-3">
+      <label class="tf-field">
+        <span class="tf-label">{{localize "TAVERNFOLK.Field.Subclass"}}</span>
+        <select data-bind="combat.subclassUuid" {{#if subclassDisabled}}disabled{{/if}}>
+          <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+          <option value="none" {{#if (eq state.combat.subclassUuid "none")}}selected{{/if}}>{{localize "TAVERNFOLK.None"}}</option>
+          {{#each subclasses}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="tf-field">
+        <span class="tf-label">{{localize "TAVERNFOLK.Field.Species"}}</span>
+        <select data-bind="combat.speciesUuid">
+          <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+          {{#each species}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="tf-field">
+        <span class="tf-label">{{localize "TAVERNFOLK.Field.Background"}}</span>
+        <select data-bind="combat.backgroundUuid">
+          <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+          <option value="none" {{#if (eq state.combat.backgroundUuid "none")}}selected{{/if}}>{{localize "TAVERNFOLK.None"}}</option>
+          {{#each backgrounds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+    </section>
+
+    <section class="tf-card tf-row">
+      <div class="tf-field">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Count"}}</h2>
+        <div class="tf-stepper">
+          <button type="button" data-action="step" data-field="combat.count" data-delta="-1" data-min="1" data-max="20"><i class="fa-solid fa-minus"></i></button>
+          <input type="number" data-bind="combat.count" value="{{state.combat.count}}" min="1" max="20">
+          <button type="button" data-action="step" data-field="combat.count" data-delta="1" data-min="1" data-max="20"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+      <div class="tf-field">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Gender"}}</h2>
+        <div class="tf-segmented">
+          {{#each combatGenders}}
+          <button type="button" class="{{#if active}}active{{/if}}" data-action="set" data-field="{{field}}" data-value="{{value}}" data-tooltip="{{label}}">
+            <i class="fa-solid {{icon}}"></i>
+          </button>
+          {{/each}}
+        </div>
+      </div>
+      <div class="tf-field tf-span-2">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Field.Disposition"}}</h2>
+        <div class="tf-pills">
+          {{#each combatDispositions}}
+          <button type="button" class="tf-pill {{css}} {{#if active}}active{{/if}}" data-action="set" data-field="{{field}}" data-value="{{value}}"><span class="tf-dot"></span>{{label}}</button>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+    {{else}}
+    <section class="tf-card tf-empty">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <p>{{localize "TAVERNFOLK.Notify.NoClasses"}}</p>
+    </section>
+    {{/if}}
+    {{/if}}
+
+    {{!-- ===================== RECENT ===================== --}}
+    {{#if recent.length}}
+    <section class="tf-card tf-recent">
+      <div class="tf-recent-head">
+        <h2 class="tf-label">{{localize "TAVERNFOLK.Recent"}}</h2>
+        <button type="button" class="tf-link" data-action="clearRecent">{{localize "TAVERNFOLK.ClearRecent"}}</button>
+      </div>
+      <ul>
+        {{#each recent}}
+        <li>
+          <button type="button" class="tf-recent-item {{kind}}" data-action="openActor" data-uuid="{{uuid}}">
+            <img src="{{img}}" alt="">
+            <span class="tf-recent-text"><strong>{{name}}</strong><small>{{role}}</small></span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+  </div>
+
+  {{!-- ===================== FOOTER ===================== --}}
+  <footer class="tf-footer">
+    <button type="button" class="tf-cta {{#if isCombat}}combat{{/if}}" data-action="create" {{#if ctaDisabled}}disabled{{/if}}>
+      <i class="fa-solid {{ctaIcon}}"></i> <span class="tf-cta-label">{{cta}}</span>
+    </button>
+  </footer>
+
+  <div class="tf-busy">
+    <div class="tf-spinner"></div>
+    <span>{{localize "TAVERNFOLK.Notify.Working"}}</span>
+  </div>
 </div>

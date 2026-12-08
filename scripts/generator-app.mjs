@@ -7,8 +7,20 @@ import { rulesLabel } from "./settings.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+const SCENE_ICONS = {
+  any: "fa-globe",
+  tavern: "fa-beer-mug-empty",
+  market: "fa-store",
+  street: "fa-city",
+  temple: "fa-place-of-worship",
+  harbor: "fa-anchor",
+  manor: "fa-chess-rook",
+  road: "fa-route"
+};
+
 /**
- * The main Tavernfolk window with a "Volk" and a "Kampf-Ready" tab.
+ * The main Tavernfolk window: a "Volk" mode and a "Kampf-Ready" mode.
+ * All choices live in `state`; clicking a chip updates the state and re-renders.
  */
 export class GeneratorApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -16,24 +28,36 @@ export class GeneratorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: "div",
     classes: ["tavernfolk", "tavernfolk-generator"],
     window: { title: "TAVERNFOLK.Title", icon: "fa-solid fa-beer-mug-empty", resizable: true },
-    position: { width: 480, height: "auto" },
+    position: { width: 620, height: "auto" },
+    // NOTE: "tab" is a reserved action name in ApplicationV2, so the mode switch is called "mode".
     actions: {
-      tab: GeneratorApp.#onTab,
-      createVolk: GeneratorApp.#onCreateVolk,
-      createCombat: GeneratorApp.#onCreateCombat,
+      mode: GeneratorApp.#onMode,
+      set: GeneratorApp.#onSet,
+      step: GeneratorApp.#onStep,
+      toggleRandomLevel: GeneratorApp.#onToggleRandomLevel,
+      create: GeneratorApp.#onCreate,
+      openActor: GeneratorApp.#onOpenActor,
+      clearRecent: GeneratorApp.#onClearRecent,
       openSettings: GeneratorApp.#onOpenSettings
     }
   };
 
   static PARTS = {
-    main: { template: `modules/${MODULE_ID}/templates/generator.hbs` }
+    main: { template: `modules/${MODULE_ID}/templates/generator.hbs`, scrollable: [".tf-body"] }
   };
 
-  /** Currently visible tab. */
-  activeTab = "volk";
+  state = {
+    mode: "volk",
+    ui: { detailsOpen: false },
+    volk: { count: 5, scene: "tavern", occupation: "random", species: "random", gender: "random",
+      disposition: CONST.TOKEN_DISPOSITIONS.NEUTRAL },
+    combat: { count: 1, classUuid: "random", subclassUuid: "random", level: 5, randomLevel: false,
+      speciesUuid: "random", backgroundUuid: "random", gender: "random",
+      disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE }
+  };
 
-  /** Last used form values, restored after re-rendering. */
-  #values = {};
+  /** Recently created actors (most recent first). */
+  recent = [];
 
   #busy = false;
 
@@ -41,34 +65,79 @@ export class GeneratorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const context = await super._prepareContext(options);
     const lib = await Library.get();
     const content = await loadContent();
+    const { volk, combat, mode } = this.state;
     const D = CONST.TOKEN_DISPOSITIONS;
-    const dispositions = [
-      { value: D.FRIENDLY, label: t("Disposition.Friendly") },
-      { value: D.NEUTRAL, label: t("Disposition.Neutral") },
-      { value: D.HOSTILE, label: t("Disposition.Hostile") },
-      { value: D.SECRET, label: t("Disposition.Secret") }
-    ];
 
+    const dispositions = (current, field) => [
+      { value: D.FRIENDLY, label: t("Disposition.Friendly"), css: "friendly" },
+      { value: D.NEUTRAL, label: t("Disposition.Neutral"), css: "neutral" },
+      { value: D.HOSTILE, label: t("Disposition.Hostile"), css: "hostile" },
+      { value: D.SECRET, label: t("Disposition.Secret"), css: "secret" }
+    ].map(d => ({ ...d, field, active: d.value === current }));
+
+    const genders = (current, field) => [
+      { value: "random", label: t("Random"), icon: "fa-dice" },
+      { value: "m", label: t("Gender.m"), icon: "fa-mars" },
+      { value: "f", label: t("Gender.f"), icon: "fa-venus" }
+    ].map(g => ({ ...g, field, active: g.value === current }));
+
+    // Volk
+    const scenes = Object.entries(content.scenes).map(([value, label]) => ({
+      value, label, icon: SCENE_ICONS[value] ?? "fa-location-dot", active: value === volk.scene
+    }));
+    const occupations = content.occupations
+      .filter(o => (volk.scene === "any") || o.scenes.includes(volk.scene))
+      .map(o => ({ value: o.id, label: o.m === o.f ? o.m : `${o.m} / ${o.f}`, selected: o.id === volk.occupation }))
+      .sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+    if ( !occupations.some(o => o.selected) ) volk.occupation = "random";
+    const volkSpecies = (await speciesOptions()).map(s => ({ ...s, selected: s.value === volk.species }));
+
+    // Kampf-Ready
+    const selectedClass = lib.classes.find(c => c.uuid === combat.classUuid) ?? null;
+    if ( !selectedClass ) combat.classUuid = "random";
+    const classes = [
+      { value: "random", label: t("Random"), icon: "fa-dice", active: combat.classUuid === "random" },
+      ...lib.classes.map(c => ({ value: c.uuid, label: c.name, img: c.img, active: c.uuid === combat.classUuid }))
+    ];
+    const subclasses = selectedClass
+      ? lib.subclassesFor(selectedClass.identifier).map(s => ({
+        value: s.uuid, label: s.name, selected: s.uuid === combat.subclassUuid
+      }))
+      : [];
+    if ( !["random", "none"].includes(combat.subclassUuid) && !subclasses.some(s => s.selected) ) {
+      combat.subclassUuid = "random";
+    }
+
+    const ctaCount = mode === "volk" ? volk.count : combat.count;
     return Object.assign(context, {
-      activeTab: this.activeTab,
-      rules: t("RulesActive", { rules: rulesLabel() }),
+      state: this.state,
+      isVolk: mode === "volk",
+      isCombat: mode === "combat",
+      rules: rulesLabel(),
       isGM: game.user.isGM,
-      scenes: Object.entries(content.scenes).map(([value, label]) => ({ value, label })),
-      occupations: content.occupations.map(o => ({
-        value: o.id,
-        label: o.m === o.f ? o.m : `${o.m} / ${o.f}`,
-        scenes: o.scenes.join(" ")
-      })).sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang)),
-      volkSpecies: await speciesOptions(),
-      classes: lib.classes.map(c => ({ value: c.uuid, label: c.name, identifier: c.identifier })),
-      subclasses: lib.subclasses.map(s => ({ value: s.uuid, label: s.name, classIdentifier: s.classIdentifier })),
-      species: lib.species.map(s => ({ value: s.uuid, label: s.name })),
-      backgrounds: lib.backgrounds.map(b => ({ value: b.uuid, label: b.name })),
-      levels: Array.fromRange(20, 1),
-      dispositions,
-      neutral: D.NEUTRAL,
-      hostile: D.HOSTILE,
-      hasClasses: lib.classes.length > 0
+      scenes,
+      occupations,
+      volkSpecies,
+      volkGenders: genders(volk.gender, "volk.gender"),
+      volkDispositions: dispositions(volk.disposition, "volk.disposition"),
+      classes,
+      hasClasses: lib.classes.length > 0,
+      selectedClassName: selectedClass?.name ?? t("Random"),
+      subclasses,
+      subclassDisabled: !selectedClass,
+      species: lib.species.map(s => ({ value: s.uuid, label: s.name, selected: s.uuid === combat.speciesUuid })),
+      backgrounds: lib.backgrounds.map(b => ({
+        value: b.uuid, label: b.name, selected: b.uuid === combat.backgroundUuid
+      })),
+      combatGenders: genders(combat.gender, "combat.gender"),
+      combatDispositions: dispositions(combat.disposition, "combat.disposition"),
+      levelLabel: combat.randomLevel ? "?" : combat.level,
+      cta: mode === "volk"
+        ? t("Volk.CreateN", { count: ctaCount })
+        : t("Combat.CreateN", { count: ctaCount }),
+      ctaIcon: mode === "volk" ? "fa-dice" : "fa-shield-halved",
+      ctaDisabled: (mode === "combat") && !lib.classes.length,
+      recent: this.recent
     });
   }
 
@@ -76,111 +145,126 @@ export class GeneratorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     const html = this.element;
 
-    // Restore previous input values after a re-render.
-    for ( const [name, value] of Object.entries(this.#values) ) {
-      const input = html.querySelector(`[name="${name}"]`);
-      if ( input ) input.value = value;
+    // Selects and number inputs write straight into the state.
+    for ( const el of html.querySelectorAll("[data-bind]") ) {
+      el.addEventListener("change", event => {
+        const target = event.currentTarget;
+        const value = target.type === "number" || target.type === "range" ? Number(target.value) : target.value;
+        foundry.utils.setProperty(this.state, target.dataset.bind, value);
+        if ( target.dataset.rerender !== undefined ) this.render();
+        else this.#refreshCta();
+      });
     }
 
-    const classSelect = html.querySelector('[name="combat.class"]');
-    const sceneSelect = html.querySelector('[name="volk.scene"]');
-    classSelect?.addEventListener("change", () => this.#filterSubclasses());
-    sceneSelect?.addEventListener("change", () => this.#filterOccupations());
-    html.addEventListener("change", () => this.#rememberValues());
-    this.#filterSubclasses();
-    this.#filterOccupations();
-    this.#showTab(this.activeTab);
+    html.querySelector(".tf-details")?.addEventListener("toggle", event => {
+      this.state.ui.detailsOpen = event.currentTarget.open;
+    });
+
+    // Live feedback for the level slider without re-rendering.
+    const slider = html.querySelector(".tf-level input[type=range]");
+    slider?.addEventListener("input", event => {
+      this.state.combat.level = Number(event.currentTarget.value);
+      html.querySelector(".tf-level-value").textContent = this.state.combat.level;
+      this.#updateSliderFill(event.currentTarget);
+    });
+    if ( slider ) this.#updateSliderFill(slider);
+
+    // Keep the window on screen when switching modes changes its height.
+    requestAnimationFrame(() => this.#keepOnScreen());
   }
 
-  #rememberValues() {
-    for ( const el of this.element.querySelectorAll("[name]") ) this.#values[el.name] = el.value;
-  }
-
-  /** Only offer subclasses of the selected class. */
-  #filterSubclasses() {
-    const classSelect = this.element.querySelector('[name="combat.class"]');
-    const subSelect = this.element.querySelector('[name="combat.subclass"]');
-    if ( !classSelect || !subSelect ) return;
-    const identifier = classSelect.selectedOptions[0]?.dataset.identifier ?? null;
-    for ( const opt of subSelect.querySelectorAll("option[data-class]") ) {
-      opt.hidden = !identifier || (opt.dataset.class !== identifier);
+  #keepOnScreen() {
+    const el = this.element;
+    if ( !el || this.minimized ) return;
+    const bottom = el.offsetTop + el.offsetHeight;
+    if ( bottom > window.innerHeight - 8 ) {
+      this.setPosition({ top: Math.max(8, window.innerHeight - el.offsetHeight - 8) });
     }
-    if ( subSelect.selectedOptions[0]?.hidden ) subSelect.value = "random";
   }
 
-  /** Only offer occupations that fit the selected scene. */
-  #filterOccupations() {
-    const scene = this.element.querySelector('[name="volk.scene"]')?.value ?? "any";
-    const occSelect = this.element.querySelector('[name="volk.occupation"]');
-    if ( !occSelect ) return;
-    for ( const opt of occSelect.querySelectorAll("option[data-scenes]") ) {
-      opt.hidden = (scene !== "any") && !opt.dataset.scenes.split(" ").includes(scene);
-    }
-    if ( occSelect.selectedOptions[0]?.hidden ) occSelect.value = "random";
+  #updateSliderFill(slider) {
+    const pct = ((Number(slider.value) - Number(slider.min)) / (Number(slider.max) - Number(slider.min))) * 100;
+    slider.style.setProperty("--tf-fill", `${pct}%`);
   }
 
-  #showTab(tab) {
-    this.activeTab = tab;
-    for ( const el of this.element.querySelectorAll("[data-tab-content]") ) {
-      el.hidden = el.dataset.tabContent !== tab;
-    }
-    for ( const el of this.element.querySelectorAll("[data-action='tab']") ) {
-      el.classList.toggle("active", el.dataset.tab === tab);
-    }
-    this.setPosition({ height: "auto" });
+  #refreshCta() {
+    const button = this.element.querySelector(".tf-cta-label");
+    if ( !button ) return;
+    const { mode, volk, combat } = this.state;
+    button.textContent = mode === "volk"
+      ? t("Volk.CreateN", { count: volk.count })
+      : t("Combat.CreateN", { count: combat.count });
   }
 
-  #value(name) {
-    return this.element.querySelector(`[name="${name}"]`)?.value;
+  /* -------------------------------------------- */
+  /*  Actions                                     */
+  /* -------------------------------------------- */
+
+  static #onMode(event, target) {
+    this.state.mode = target.dataset.mode;
+    this.render();
   }
 
-  /** Disable the window while NPCs are being created. */
-  async #work(fn) {
+  static #onSet(event, target) {
+    const { field, value } = target.dataset;
+    const current = foundry.utils.getProperty(this.state, field);
+    const parsed = typeof current === "number" ? Number(value) : value;
+    foundry.utils.setProperty(this.state, field, parsed);
+    if ( field === "combat.classUuid" ) this.state.combat.subclassUuid = "random";
+    this.render();
+  }
+
+  static #onStep(event, target) {
+    const { field, delta, min, max } = target.dataset;
+    const current = Number(foundry.utils.getProperty(this.state, field)) || 0;
+    const next = Math.clamp(current + Number(delta), Number(min), Number(max));
+    foundry.utils.setProperty(this.state, field, next);
+    const input = this.element.querySelector(`[data-bind="${field}"]`);
+    if ( input ) input.value = next;
+    this.#refreshCta();
+  }
+
+  static #onToggleRandomLevel() {
+    this.state.combat.randomLevel = !this.state.combat.randomLevel;
+    this.render();
+  }
+
+  static async #onCreate() {
     if ( this.#busy ) return;
     this.#busy = true;
     this.element.classList.add("busy");
-    this.element.querySelectorAll("button").forEach(b => b.disabled = true);
+    const { mode, volk, combat } = this.state;
     try {
-      const actors = await fn();
+      const actors = mode === "volk"
+        ? await createVolk({ ...volk })
+        : await createCombatants({ ...combat, level: combat.randomLevel ? "random" : combat.level });
+      const entries = (actors ?? []).filter(Boolean).map(a => ({
+        uuid: a.uuid,
+        name: a.name,
+        img: a.img,
+        role: a.getFlag(MODULE_ID, "role") ?? "",
+        kind: a.getFlag(MODULE_ID, "kind") ?? mode
+      }));
+      this.recent = [...entries, ...this.recent].slice(0, 12);
       if ( (actors?.length === 1) && game.settings.get(MODULE_ID, "openSheet") ) actors[0].sheet.render(true);
     } catch(err) {
       console.error(`${MODULE_ID} |`, err);
       ui.notifications.error(t("Notify.Error", { error: err.message }));
     } finally {
       this.#busy = false;
-      this.element.classList.remove("busy");
-      this.element.querySelectorAll("button").forEach(b => b.disabled = false);
+      this.element?.classList.remove("busy");
+      this.render();
     }
   }
 
-  static #onTab(event, target) {
-    this.#showTab(target.dataset.tab);
+  static async #onOpenActor(event, target) {
+    const actor = await fromUuid(target.dataset.uuid);
+    actor?.sheet.render(true);
   }
 
-  static async #onCreateVolk() {
-    this.#rememberValues();
-    await this.#work(() => createVolk({
-      count: Number(this.#value("volk.count")) || 1,
-      scene: this.#value("volk.scene"),
-      occupation: this.#value("volk.occupation"),
-      species: this.#value("volk.species"),
-      gender: this.#value("volk.gender"),
-      disposition: Number(this.#value("volk.disposition"))
-    }));
-  }
-
-  static async #onCreateCombat() {
-    this.#rememberValues();
-    await this.#work(() => createCombatants({
-      count: Number(this.#value("combat.count")) || 1,
-      classUuid: this.#value("combat.class"),
-      subclassUuid: this.#value("combat.subclass"),
-      level: this.#value("combat.level"),
-      speciesUuid: this.#value("combat.species"),
-      backgroundUuid: this.#value("combat.background"),
-      gender: this.#value("combat.gender"),
-      disposition: Number(this.#value("combat.disposition"))
-    }));
+  static #onClearRecent() {
+    this.recent = [];
+    this.render();
   }
 
   static #onOpenSettings() {

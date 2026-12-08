@@ -17,14 +17,18 @@
     "Volk": {
       "Title": "Volk",
       "Intro": "Einfache, zusammengewürfelte NPCs, die einen Raum füllen: Wirte, Gäste, Händler, Wachen und Co.",
-      "Create": "Volk erschaffen"
+      "Create": "Volk erschaffen",
+      "Short": "Wirte, Gäste, Händler …",
+      "CreateN": "{count} × Volk erschaffen"
     },
     "Combat": {
       "Title": "Kampf-Ready",
       "Intro": "Kampfbereite NPCs mit Klasse, Subklasse, Stufe, Features, Zaubern und Ausrüstung aus deinen Kompendien.",
       "Create": "Kämpfer erschaffen",
       "RandomLevel": "Zufällig (1–10)",
-      "Hint": "Die Stufenaufstiege laufen automatisch über das dnd5e-Advancement-System. Das kann bei hohen Stufen ein paar Sekunden dauern."
+      "Hint": "Die Stufenaufstiege laufen automatisch über das dnd5e-Advancement-System. Das kann bei hohen Stufen ein paar Sekunden dauern.",
+      "Short": "Klasse, Stufe, Zauber, Ausrüstung",
+      "CreateN": "{count} × Kämpfer erschaffen"
     },
     "Field": {
       "Count": "Anzahl",
@@ -132,6 +136,11 @@
         "Name": "Bogen öffnen",
         "Hint": "Öffnet den Charakterbogen, wenn genau ein NPC erschaffen wurde."
       }
-    }
+    },
+    "Subtitle": "NPCs auf Knopfdruck",
+    "RulesTooltip": "Aktives Regelwerk – nur passende Inhalte werden verwendet",
+    "MoreOptions": "Weitere Optionen",
+    "Recent": "Zuletzt erschaffen",
+    "ClearRecent": "Leeren"
   }
 }

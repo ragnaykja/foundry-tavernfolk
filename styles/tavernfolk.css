@@ -1,90 +1,921 @@
+/* =====================================================================
+   Tavernfolk
+   ===================================================================== */
+
 /* ---------- Sidebar button ---------- */
 .tavernfolk-open {
   flex: 1 0 100%;
 }
 
-/* ---------- Generator window ---------- */
+/* ---------- Design tokens (dark default, light override) ---------- */
+.tavernfolk-generator {
+  --tf-bg: #15121b;
+  --tf-bg-glow: rgba(238, 155, 58, 0.10);
+  --tf-surface: rgba(255, 255, 255, 0.035);
+  --tf-surface-2: rgba(255, 255, 255, 0.07);
+  --tf-surface-3: rgba(255, 255, 255, 0.11);
+  --tf-border: rgba(255, 255, 255, 0.08);
+  --tf-border-strong: rgba(255, 255, 255, 0.16);
+  --tf-text: #efe6d8;
+  --tf-muted: #a8988a;
+  --tf-accent: #ee9b3a;
+  --tf-accent-strong: #f5b25f;
+  --tf-accent-soft: rgba(238, 155, 58, 0.14);
+  --tf-accent-ink: #1b1208;
+  --tf-combat: #e0604a;
+  --tf-combat-strong: #f07a63;
+  --tf-combat-soft: rgba(224, 96, 74, 0.15);
+  --tf-friendly: #43c7d6;
+  --tf-neutral: #e9cf3a;
+  --tf-hostile: #e5484d;
+  --tf-secret: #a77be8;
+  --tf-radius: 12px;
+  --tf-radius-sm: 8px;
+  --tf-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --tf-mode: var(--tf-accent);
+  --tf-mode-strong: var(--tf-accent-strong);
+  --tf-mode-soft: var(--tf-accent-soft);
+}
+
+.theme-light .tavernfolk-generator,
+.tavernfolk-generator.theme-light {
+  --tf-bg: #f7f2e9;
+  --tf-bg-glow: rgba(196, 112, 25, 0.10);
+  --tf-surface: rgba(60, 40, 20, 0.04);
+  --tf-surface-2: rgba(60, 40, 20, 0.07);
+  --tf-surface-3: rgba(60, 40, 20, 0.12);
+  --tf-border: rgba(60, 40, 20, 0.12);
+  --tf-border-strong: rgba(60, 40, 20, 0.24);
+  --tf-text: #2b231c;
+  --tf-muted: #7b6a5b;
+  --tf-accent: #c4701a;
+  --tf-accent-strong: #a95d10;
+  --tf-accent-soft: rgba(196, 112, 25, 0.12);
+  --tf-accent-ink: #fffaf2;
+  --tf-combat: #c4442f;
+  --tf-combat-strong: #a83623;
+  --tf-combat-soft: rgba(196, 68, 47, 0.12);
+  --tf-shadow: 0 10px 30px rgba(60, 40, 20, 0.15);
+}
+
+/* ---------- Window ---------- */
 .tavernfolk-generator .window-content {
-  padding: 0.75rem;
+  padding: 0;
+  background:
+    radial-gradient(120% 60% at 0% 0%, var(--tf-bg-glow), transparent 60%),
+    var(--tf-bg);
+  color: var(--tf-text);
+  overflow: hidden;
 }
 
-.tavernfolk-generator .tf-tabs {
-  display: flex;
-  gap: 0.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.tavernfolk-generator .tf-tabs button {
-  flex: 1;
-  opacity: 0.7;
-}
-
-.tavernfolk-generator .tf-tabs button.active {
-  opacity: 1;
-  font-weight: bold;
-  box-shadow: inset 0 -2px 0 var(--color-warm-2, #c9593f);
-}
-
-.tavernfolk-generator .tf-rules {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.5rem;
-  font-size: var(--font-size-12, 12px);
-  opacity: 0.8;
-}
-
-.tavernfolk-generator .tf-rules a {
-  margin-left: auto;
-  cursor: pointer;
-}
-
-.tavernfolk-generator section {
+.tavernfolk-generator .tf-app {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  max-height: calc(100vh - 120px);
+  font-family: var(--font-body, "Signika", sans-serif);
 }
 
-.tavernfolk-generator section[hidden] {
-  display: none;
+/* Generic resets for our own controls (Foundry styles buttons globally). */
+.tavernfolk-generator .tf-app button {
+  font-family: inherit;
+  color: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, transform 80ms ease;
 }
 
-.tavernfolk-generator .form-group {
+.tavernfolk-generator .tf-app button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tavernfolk-generator .tf-app button:focus-visible,
+.tavernfolk-generator .tf-app select:focus-visible,
+.tavernfolk-generator .tf-app input:focus-visible {
+  outline: 2px solid var(--tf-mode);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.tavernfolk-generator .tf-header {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem 0.75rem;
+}
+
+.tavernfolk-generator .tf-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--tf-accent-strong), var(--tf-accent) 55%, #b9601d);
+  color: var(--tf-accent-ink);
+  font-size: 1.25rem;
+  box-shadow: 0 6px 16px rgba(238, 155, 58, 0.25);
+}
+
+.tavernfolk-generator .tf-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.tavernfolk-generator .tf-heading h1 {
+  margin: 0;
+  border: none;
+  font-family: var(--font-h1, "Modesto Condensed", serif);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator .tf-heading p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 999px;
+  background: var(--tf-surface);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--tf-border);
+  border-radius: 10px;
+  background: var(--tf-surface);
+}
+
+.tavernfolk-generator .tf-icon-btn:hover {
+  background: var(--tf-surface-2);
+  border-color: var(--tf-border-strong);
+}
+
+/* ---------- Mode switch ---------- */
+.tavernfolk-generator .tf-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0 1.1rem 0.9rem;
+}
+
+.tavernfolk-generator .tf-mode {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius);
+  background: var(--tf-surface);
+  text-align: left;
+  height: auto;
+}
+
+.tavernfolk-generator .tf-mode > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--tf-surface-2);
+  font-size: 1rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-mode-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tavernfolk-generator .tf-mode-text strong {
+  font-size: 0.95rem;
+}
+
+.tavernfolk-generator .tf-mode-text small {
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: var(--tf-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tavernfolk-generator .tf-mode:hover {
+  background: var(--tf-surface-2);
+}
+
+.tavernfolk-generator .tf-mode.volk.active {
+  border-color: var(--tf-accent);
+  background: var(--tf-accent-soft);
+  box-shadow: 0 0 0 1px var(--tf-accent) inset;
+}
+
+.tavernfolk-generator .tf-mode.volk.active > i {
+  background: var(--tf-accent);
+  color: var(--tf-accent-ink);
+}
+
+.tavernfolk-generator .tf-mode.combat.active {
+  border-color: var(--tf-combat);
+  background: var(--tf-combat-soft);
+  box-shadow: 0 0 0 1px var(--tf-combat) inset;
+}
+
+.tavernfolk-generator .tf-mode.combat.active > i {
+  background: var(--tf-combat);
+  color: #fff;
+}
+
+/* ---------- Body & cards ---------- */
+.tavernfolk-generator .tf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+  padding: 0 1.1rem 1rem;
+  overflow-y: auto;
+}
+
+.tavernfolk-generator .tf-body.is-combat {
+  --tf-mode: var(--tf-combat);
+  --tf-mode-strong: var(--tf-combat-strong);
+  --tf-mode-soft: var(--tf-combat-soft);
+}
+
+.tavernfolk-generator .tf-card {
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius);
+  background: var(--tf-surface);
+}
+
+.tavernfolk-generator .tf-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: none;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-label-value {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator .tf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.tavernfolk-generator .tf-span-2 {
+  grid-column: span 2;
+}
+
+.tavernfolk-generator .tf-row .tf-label {
+  margin-bottom: 0.45rem;
+}
+
+.tavernfolk-generator .tf-grid-2,
+.tavernfolk-generator .tf-grid-3 {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tavernfolk-generator .tf-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tavernfolk-generator .tf-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.tavernfolk-generator .tf-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tavernfolk-generator .tf-field .tf-label {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Inputs ---------- */
+.tavernfolk-generator .tf-app select {
+  width: 100%;
+  height: 36px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: var(--tf-radius-sm);
+  background-color: var(--tf-surface-2);
+  color: var(--tf-text);
+  font-size: 0.85rem;
+}
+
+.tavernfolk-generator .tf-app select:disabled {
+  opacity: 0.45;
+}
+
+.tavernfolk-generator .tf-app select option {
+  background: var(--tf-bg);
+  color: var(--tf-text);
+}
+
+/* ---------- Scene tiles ---------- */
+.tavernfolk-generator .tf-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
-.tavernfolk-generator .form-group > label {
-  flex: 0 0 9rem;
+.tavernfolk-generator .tf-chip-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 66px;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface);
+  font-size: 0.75rem;
+  text-align: center;
 }
 
-.tavernfolk-generator .form-group > input,
-.tavernfolk-generator .form-group > select {
+.tavernfolk-generator .tf-chip-tile i {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-chip-tile span {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tavernfolk-generator .tf-chip-tile:hover {
+  border-color: var(--tf-border-strong);
+  background: var(--tf-surface-2);
+}
+
+.tavernfolk-generator .tf-chip-tile.active {
+  border-color: var(--tf-mode);
+  background: var(--tf-mode-soft);
+  box-shadow: 0 0 0 1px var(--tf-mode) inset;
+}
+
+.tavernfolk-generator .tf-chip-tile.active i {
+  color: var(--tf-mode);
+}
+
+/* ---------- Class tiles ---------- */
+.tavernfolk-generator .tf-classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 0.45rem;
+  max-height: 228px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.tavernfolk-generator .tf-class {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: auto;
+  margin: 0;
+  padding: 0.45rem 0.3rem 0.4rem;
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface);
+  font-size: 0.72rem;
+}
+
+.tavernfolk-generator .tf-class img,
+.tavernfolk-generator .tf-class > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--tf-surface-2);
+  object-fit: cover;
+  font-size: 1.1rem;
+  color: var(--tf-muted);
+  filter: saturate(0.85);
+}
+
+.tavernfolk-generator .tf-class span {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tavernfolk-generator .tf-class:hover {
+  border-color: var(--tf-border-strong);
+  background: var(--tf-surface-2);
+}
+
+.tavernfolk-generator .tf-class.active {
+  border-color: var(--tf-mode);
+  background: var(--tf-mode-soft);
+  box-shadow: 0 0 0 1px var(--tf-mode) inset;
+}
+
+.tavernfolk-generator .tf-class.active img,
+.tavernfolk-generator .tf-class.active > i {
+  box-shadow: 0 0 0 2px var(--tf-mode);
+  color: var(--tf-mode);
+  filter: none;
+}
+
+/* ---------- Level slider ---------- */
+.tavernfolk-generator .tf-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.tavernfolk-generator .tf-level-head .tf-label {
+  margin: 0;
+}
+
+.tavernfolk-generator .tf-level-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tavernfolk-generator .tf-level-value {
+  flex: 0 0 3.2rem;
+  font-family: var(--font-h1, serif);
+  font-size: 2.4rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--tf-mode);
+}
+
+.tavernfolk-generator .tf-level input[type="range"] {
   flex: 1;
+  height: 6px;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--tf-mode) var(--tf-fill, 25%), var(--tf-surface-3) var(--tf-fill, 25%));
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.tavernfolk-generator .hint {
-  margin: 0 0 0.25rem;
-  font-size: var(--font-size-12, 12px);
-  opacity: 0.75;
+.tavernfolk-generator .tf-level input[type="range"]::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--tf-bg);
+  border-radius: 50%;
+  background: var(--tf-mode);
+  box-shadow: 0 0 0 1px var(--tf-mode);
+  cursor: grab;
+  -webkit-appearance: none;
 }
 
-.tavernfolk-generator .tf-create {
-  margin-top: 0.5rem;
-  font-weight: bold;
+.tavernfolk-generator .tf-level input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--tf-bg);
+  border-radius: 50%;
+  background: var(--tf-mode);
+  cursor: grab;
 }
 
-.tavernfolk-generator .tf-warning {
-  padding: 0.5rem;
-  border: 1px solid var(--color-level-error, #b33);
-  border-radius: 4px;
+.tavernfolk-generator .tf-level.is-random input[type="range"] {
+  opacity: 0.35;
 }
 
-.tavernfolk-generator.busy .window-content {
-  cursor: progress;
-  opacity: 0.6;
-  pointer-events: none;
+.tavernfolk-generator .tf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: auto;
+  height: 28px;
+  margin: 0;
+  padding: 0 0.7rem;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-toggle.active {
+  border-color: var(--tf-mode);
+  background: var(--tf-mode-soft);
+  color: var(--tf-text);
+}
+
+/* ---------- Stepper ---------- */
+.tavernfolk-generator .tf-stepper {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface-2);
+  overflow: hidden;
+}
+
+.tavernfolk-generator .tf-stepper button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-stepper button:hover {
+  background: var(--tf-surface-3);
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator .tf-stepper input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-inline: 1px solid var(--tf-border);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--tf-text);
+  -moz-appearance: textfield;
+}
+
+.tavernfolk-generator .tf-stepper input::-webkit-inner-spin-button,
+.tavernfolk-generator .tf-stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/* ---------- Segmented control ---------- */
+.tavernfolk-generator .tf-segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 3px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface-2);
+}
+
+.tavernfolk-generator .tf-segmented button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-segmented button:hover {
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator .tf-segmented button.active {
+  background: var(--tf-mode);
+  color: var(--tf-accent-ink);
+}
+
+.tavernfolk-generator .tf-body.is-combat .tf-segmented button.active {
+  color: #fff;
+}
+
+/* ---------- Disposition pills ---------- */
+.tavernfolk-generator .tf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tavernfolk-generator .tf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  height: 30px;
+  margin: 0;
+  padding: 0 0.8rem;
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.78rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-pill .tf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tf-pill-color);
+}
+
+.tavernfolk-generator .tf-pill.friendly { --tf-pill-color: var(--tf-friendly); }
+.tavernfolk-generator .tf-pill.neutral { --tf-pill-color: var(--tf-neutral); }
+.tavernfolk-generator .tf-pill.hostile { --tf-pill-color: var(--tf-hostile); }
+.tavernfolk-generator .tf-pill.secret { --tf-pill-color: var(--tf-secret); }
+
+.tavernfolk-generator .tf-pill:hover {
+  color: var(--tf-text);
+  border-color: var(--tf-pill-color);
+}
+
+.tavernfolk-generator .tf-pill.active {
+  border-color: var(--tf-pill-color);
+  background: color-mix(in srgb, var(--tf-pill-color) 16%, transparent);
+  color: var(--tf-text);
+}
+
+/* ---------- Details ---------- */
+.tavernfolk-generator .tf-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tavernfolk-generator .tf-details summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--tf-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.tavernfolk-generator .tf-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tavernfolk-generator .tf-details summary i {
+  font-size: 0.7rem;
+  transition: transform 150ms ease;
+}
+
+.tavernfolk-generator .tf-details[open] summary {
+  margin-bottom: 0.75rem;
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator .tf-details[open] summary i {
+  transform: rotate(90deg);
+}
+
+.tavernfolk-generator .tf-details > .tf-grid-2 {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Recent ---------- */
+.tavernfolk-generator .tf-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.tavernfolk-generator .tf-recent-head .tf-label {
+  margin: 0;
+}
+
+.tavernfolk-generator .tf-link {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.75rem;
+  color: var(--tf-muted);
+}
+
+.tavernfolk-generator .tf-link:hover {
+  color: var(--tf-text);
+  text-decoration: underline;
+}
+
+.tavernfolk-generator .tf-recent ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tavernfolk-generator .tf-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface);
+  text-align: left;
+}
+
+.tavernfolk-generator .tf-recent-item img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--tf-surface-2);
+  object-fit: cover;
+}
+
+.tavernfolk-generator .tf-recent-item.volk img { box-shadow: 0 0 0 2px var(--tf-accent-soft); }
+.tavernfolk-generator .tf-recent-item.combat img { box-shadow: 0 0 0 2px var(--tf-combat-soft); }
+
+.tavernfolk-generator .tf-recent-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tavernfolk-generator .tf-recent-text strong,
+.tavernfolk-generator .tf-recent-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tavernfolk-generator .tf-recent-text strong { font-size: 0.8rem; }
+.tavernfolk-generator .tf-recent-text small { font-size: 0.7rem; color: var(--tf-muted); }
+
+.tavernfolk-generator .tf-recent-item > i {
+  font-size: 0.7rem;
+  color: var(--tf-muted);
+  opacity: 0;
+}
+
+.tavernfolk-generator .tf-recent-item:hover {
+  border-color: var(--tf-border-strong);
+  background: var(--tf-surface-2);
+}
+
+.tavernfolk-generator .tf-recent-item:hover > i {
+  opacity: 1;
+}
+
+/* ---------- Empty state ---------- */
+.tavernfolk-generator .tf-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-color: var(--tf-combat);
+  background: var(--tf-combat-soft);
+}
+
+.tavernfolk-generator .tf-empty i {
+  font-size: 1.3rem;
+  color: var(--tf-combat);
+}
+
+.tavernfolk-generator .tf-empty p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Footer / CTA ---------- */
+.tavernfolk-generator .tf-footer {
+  padding: 0.85rem 1.1rem 1.1rem;
+  border-top: 1px solid var(--tf-border);
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.12));
+}
+
+.tavernfolk-generator .tf-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  border: none;
+  border-radius: var(--tf-radius);
+  background: linear-gradient(135deg, var(--tf-accent-strong), var(--tf-accent) 60%, #c96f22);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--tf-accent-ink);
+  box-shadow: 0 8px 22px rgba(238, 155, 58, 0.28);
+}
+
+.tavernfolk-generator .tf-cta.combat {
+  background: linear-gradient(135deg, var(--tf-combat-strong), var(--tf-combat) 60%, #b13f2d);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(224, 96, 74, 0.3);
+}
+
+.tavernfolk-generator .tf-app .tf-cta:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(238, 155, 58, 0.38);
+}
+
+.tavernfolk-generator .tf-app .tf-cta.combat:hover:not(:disabled) {
+  box-shadow: 0 10px 26px rgba(224, 96, 74, 0.4);
+}
+
+.tavernfolk-generator .tf-cta:disabled {
+  filter: grayscale(0.8);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Busy overlay ---------- */
+.tavernfolk-generator .tf-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background: color-mix(in srgb, var(--tf-bg) 80%, transparent);
+  backdrop-filter: blur(3px);
+  font-size: 0.9rem;
+  color: var(--tf-text);
+}
+
+.tavernfolk-generator.busy .tf-busy {
+  display: flex;
+}
+
+.tavernfolk-generator .tf-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--tf-surface-3);
+  border-top-color: var(--tf-accent);
+  border-radius: 50%;
+  animation: tf-spin 0.8s linear infinite;
+}
+
+@keyframes tf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tavernfolk-generator .tf-spinner { animation-duration: 2.4s; }
+  .tavernfolk-generator .tf-app button { transition: none; }
 }
 
 /* ---------- Pack config ---------- */

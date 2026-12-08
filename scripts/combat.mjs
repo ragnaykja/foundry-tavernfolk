@@ -218,7 +218,7 @@ export async function createCombatant(options = {}) {
       name, role: `${role} ${level}`, speciesName: speciesEntry?.name, age, persona,
       pronoun: content.pronouns?.[gender] ?? "", extra
     }),
-    [`flags.${MODULE_ID}`]: { kind: "combat", class: classEntry.identifier, level }
+    [`flags.${MODULE_ID}`]: { kind: "combat", class: classEntry.identifier, level, role: `${role} ${level}` }
   });
 
   const rootName = game.settings.get(MODULE_ID, "folderName");

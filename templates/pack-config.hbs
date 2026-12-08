@@ -1,0 +1,23 @@
+<div class="tf-pack-config">
+  <p class="hint">{{intro}}</p>
+  <div class="tf-pack-actions">
+    <button type="button" data-action="selectAll">{{localize "TAVERNFOLK.Settings.Packs.SelectAll"}}</button>
+    <button type="button" data-action="selectNone">{{localize "TAVERNFOLK.Settings.Packs.SelectNone"}}</button>
+    <button type="button" data-action="selectRules">{{localize "TAVERNFOLK.Settings.Packs.SelectRules"}}</button>
+  </div>
+  <ul class="tf-pack-list">
+    {{#each packs}}
+    <li class="tf-pack {{#unless relevant}}irrelevant{{/unless}}">
+      <label>
+        <input type="checkbox" name="packs" value="{{id}}" data-matches="{{matchesRules}}" data-relevant="{{relevant}}" {{checked checked}}>
+        <span class="tf-pack-title">{{title}}</span>
+        <span class="tf-pack-package">{{package}}{{#if rules}} · {{rules}}{{/if}}</span>
+        <span class="tf-pack-summary">{{summary}}</span>
+      </label>
+    </li>
+    {{/each}}
+  </ul>
+  <footer class="form-footer">
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "TAVERNFOLK.Settings.Packs.Save"}}</button>
+  </footer>
+</div>

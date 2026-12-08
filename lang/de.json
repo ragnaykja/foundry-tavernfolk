@@ -1,0 +1,137 @@
+{
+  "TAVERNFOLK": {
+    "Title": "Tavernfolk",
+    "OpenButton": "Tavernfolk",
+    "Random": "Zufällig",
+    "None": "Keine",
+    "RulesActive": "Aktives Regelwerk: {rules}",
+    "Rules": {
+      "2014": "D&D 2014 (Legacy)",
+      "2024": "D&D 2024 (Modern)",
+      "all": "Alle Regelwerke"
+    },
+    "Tabs": {
+      "Volk": "Volk",
+      "Combat": "Kampf-Ready"
+    },
+    "Volk": {
+      "Title": "Volk",
+      "Intro": "Einfache, zusammengewürfelte NPCs, die einen Raum füllen: Wirte, Gäste, Händler, Wachen und Co.",
+      "Create": "Volk erschaffen"
+    },
+    "Combat": {
+      "Title": "Kampf-Ready",
+      "Intro": "Kampfbereite NPCs mit Klasse, Subklasse, Stufe, Features, Zaubern und Ausrüstung aus deinen Kompendien.",
+      "Create": "Kämpfer erschaffen",
+      "RandomLevel": "Zufällig (1–10)",
+      "Hint": "Die Stufenaufstiege laufen automatisch über das dnd5e-Advancement-System. Das kann bei hohen Stufen ein paar Sekunden dauern."
+    },
+    "Field": {
+      "Count": "Anzahl",
+      "Scene": "Ort / Szene",
+      "Occupation": "Beruf",
+      "Species": "Spezies",
+      "Gender": "Geschlecht",
+      "Disposition": "Token-Haltung",
+      "Class": "Klasse",
+      "Subclass": "Subklasse",
+      "Level": "Stufe",
+      "Background": "Hintergrund"
+    },
+    "Gender": {
+      "m": "männlich",
+      "f": "weiblich"
+    },
+    "Disposition": {
+      "Friendly": "Freundlich",
+      "Neutral": "Neutral",
+      "Hostile": "Feindlich",
+      "Secret": "Geheim"
+    },
+    "Bio": {
+      "Look": "Aussehen",
+      "LookText": "{pronoun} ist {build}, hat {appearance} und {hair} und trägt {clothing}.",
+      "Roleplay": "Rollenspiel",
+      "Personality": "Wesen",
+      "Mannerism": "Eigenart",
+      "Mood": "Stimmung",
+      "Motivation": "Ziel",
+      "GMOnly": "Nur für die Spielleitung",
+      "Secret": "Geheimnis",
+      "Rumor": "Kennt das Gerücht",
+      "ClassLevel": "Klasse & Stufe",
+      "Spells": "Vorbereitete Zauber",
+      "Warnings": "Hinweise beim Erstellen"
+    },
+    "Species": {
+      "human": "Mensch",
+      "dwarf": "Zwerg",
+      "elf": "Elf",
+      "halfling": "Halbling",
+      "gnome": "Gnom",
+      "dragonborn": "Drachenblütiger",
+      "tiefling": "Tiefling",
+      "orc": "Ork",
+      "goliath": "Goliath",
+      "aasimar": "Aasimar"
+    },
+    "Notify": {
+      "VolkCreated": "{count} Volk-NPC(s) erschaffen.",
+      "CombatCreated": "{count} Kampf-NPC(s) erschaffen.",
+      "NoClasses": "Tavernfolk: In den ausgewählten Kompendien wurden keine Klassen für das aktive Regelwerk gefunden. Prüfe die Modul-Einstellungen.",
+      "Working": "Tavernfolk erschafft NPCs …",
+      "Error": "Tavernfolk: Fehler beim Erschaffen: {error}"
+    },
+    "Settings": {
+      "Packs": {
+        "Name": "Kompendien",
+        "Label": "Kompendien auswählen",
+        "Hint": "Lege fest, aus welchen Item-Kompendien Klassen, Subklassen, Spezies, Hintergründe, Zauber und Ausrüstung genommen werden.",
+        "Title": "Tavernfolk: Kompendien",
+        "Intro": "Nur Inhalte aus den markierten Kompendien werden verwendet. Zusätzlich wird nach dem Regelwerk gefiltert ({rules}).",
+        "SelectAll": "Alle",
+        "SelectNone": "Keine",
+        "SelectRules": "Nur passendes Regelwerk",
+        "System": "System",
+        "Empty": "Keine relevanten Inhalte",
+        "Save": "Speichern"
+      },
+      "Contents": {
+        "class": "Klassen",
+        "subclass": "Subklassen",
+        "race": "Spezies",
+        "background": "Hintergründe",
+        "spell": "Zauber",
+        "gear": "Ausrüstung"
+      },
+      "RulesMode": {
+        "Name": "Regelwerk",
+        "Hint": "Welche Regel-Version verwendet wird. „Automatisch“ folgt der dnd5e-Einstellung der Welt.",
+        "auto": "Automatisch (Welt-Einstellung)",
+        "2024": "Immer D&D 2024 (Modern)",
+        "2014": "Immer D&D 2014 (Legacy)",
+        "all": "Beide mischen"
+      },
+      "FolderName": {
+        "Name": "Ordner",
+        "Hint": "Name des Akteur-Ordners für erschaffene NPCs. Leer lassen, um keinen Ordner zu verwenden."
+      },
+      "AbilityMethod": {
+        "Name": "Attributswerte (Kampf-Ready)",
+        "Hint": "Wie die Attributswerte kampfbereiter NPCs bestimmt werden.",
+        "standard": "Standard-Array (15, 14, 13, 12, 10, 8)",
+        "roll": "Würfeln (4W6, niedrigsten streichen)"
+      },
+      "HpMode": {
+        "Name": "Trefferpunkte (Kampf-Ready)",
+        "Hint": "Trefferpunkte pro Stufe nach der ersten.",
+        "avg": "Durchschnitt",
+        "max": "Maximum"
+      },
+      "OpenSheet": {
+        "Name": "Bogen öffnen",
+        "Hint": "Öffnet den Charakterbogen, wenn genau ein NPC erschaffen wurde."
+      }
+    }
+  }
+}

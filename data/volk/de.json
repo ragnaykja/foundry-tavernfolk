@@ -1,0 +1,90 @@
+{
+  "scenes": {
+    "any": "Überall",
+    "tavern": "Taverne",
+    "market": "Markt",
+    "street": "Straße & Stadt",
+    "temple": "Tempel",
+    "harbor": "Hafen",
+    "manor": "Herrenhaus",
+    "road": "Reisende & Landstraße"
+  },
+  "occupations": [
+    { "id": "innkeeper", "m": "Wirt", "f": "Wirtin", "scenes": ["tavern"], "unique": true, "weight": 1, "template": "laborer", "skills": ["ins", "per"], "gear": ["club"] },
+    { "id": "server", "m": "Schankknecht", "f": "Schankmagd", "scenes": ["tavern"], "weight": 3, "template": "commoner", "skills": ["prc"], "gear": [] },
+    { "id": "cook", "m": "Koch", "f": "Köchin", "scenes": ["tavern", "manor"], "weight": 1, "template": "commoner", "skills": ["sur"], "gear": ["dagger"] },
+    { "id": "bard", "m": "Barde", "f": "Bardin", "scenes": ["tavern", "market", "road"], "weight": 1, "template": "performer", "skills": ["prf", "per"], "gear": ["dagger"] },
+    { "id": "guest", "m": "Gast", "f": "Gast", "scenes": ["tavern"], "weight": 8, "template": "commoner", "skills": [], "gear": [] },
+    { "id": "drunk", "m": "Trunkenbold", "f": "Trunkenboldin", "scenes": ["tavern", "street"], "weight": 2, "template": "commoner", "skills": [], "gear": [] },
+    { "id": "gambler", "m": "Spieler", "f": "Spielerin", "scenes": ["tavern"], "weight": 2, "template": "bandit", "skills": ["sle", "dec"], "gear": ["dagger"] },
+    { "id": "mercenary", "m": "Söldner", "f": "Söldnerin", "scenes": ["tavern", "road"], "weight": 2, "template": "guard", "skills": ["ath", "itm"], "gear": ["longsword", "chainshirt"] },
+    { "id": "bouncer", "m": "Rausschmeißer", "f": "Rausschmeißerin", "scenes": ["tavern"], "unique": true, "weight": 1, "template": "thug", "skills": ["ath", "itm"], "gear": ["club", "leather"] },
+    { "id": "stablehand", "m": "Stallknecht", "f": "Stallmagd", "scenes": ["tavern", "manor", "road"], "weight": 1, "template": "laborer", "skills": ["ani"], "gear": [] },
+    { "id": "traveler", "m": "Reisender", "f": "Reisende", "scenes": ["tavern", "road"], "weight": 3, "template": "commoner", "skills": ["sur"], "gear": ["quarterstaff"] },
+    { "id": "merchant", "m": "Händler", "f": "Händlerin", "scenes": ["market", "tavern", "road", "harbor"], "weight": 4, "template": "commoner", "skills": ["ins", "per"], "gear": ["dagger"] },
+    { "id": "farmer", "m": "Bauer", "f": "Bäuerin", "scenes": ["market", "road"], "weight": 3, "template": "laborer", "skills": ["ani", "nat"], "gear": ["sickle"] },
+    { "id": "pickpocket", "m": "Taschendieb", "f": "Taschendiebin", "scenes": ["market", "street", "harbor"], "weight": 1, "template": "bandit", "skills": ["sle", "ste"], "gear": ["dagger"] },
+    { "id": "beggar", "m": "Bettler", "f": "Bettlerin", "scenes": ["street", "temple", "market"], "weight": 2, "template": "commoner", "skills": ["ins"], "gear": [] },
+    { "id": "juggler", "m": "Gaukler", "f": "Gauklerin", "scenes": ["market", "street"], "weight": 1, "template": "performer", "skills": ["acr", "prf"], "gear": ["dagger"] },
+    { "id": "smith", "m": "Schmied", "f": "Schmiedin", "scenes": ["market", "street"], "weight": 1, "template": "laborer", "skills": ["ath"], "gear": ["lighthammer"] },
+    { "id": "baker", "m": "Bäcker", "f": "Bäckerin", "scenes": ["market", "street"], "weight": 1, "template": "commoner", "skills": [], "gear": [] },
+    { "id": "guard", "m": "Stadtwache", "f": "Stadtwache", "scenes": ["street", "market", "harbor", "manor"], "weight": 2, "template": "guard", "skills": ["prc"], "gear": ["spear", "chainshirt", "shield"] },
+    { "id": "messenger", "m": "Bote", "f": "Botin", "scenes": ["street", "road"], "weight": 1, "template": "commoner", "skills": ["ath"], "gear": [] },
+    { "id": "lamplighter", "m": "Laternenanzünder", "f": "Laternenanzünderin", "scenes": ["street"], "weight": 1, "template": "commoner", "skills": ["prc"], "gear": ["club"] },
+    { "id": "crier", "m": "Ausrufer", "f": "Ausruferin", "scenes": ["street", "market"], "weight": 1, "template": "performer", "skills": ["per"], "gear": [] },
+    { "id": "priest", "m": "Priester", "f": "Priesterin", "scenes": ["temple"], "unique": true, "weight": 1, "template": "acolyte", "skills": ["rel", "med"], "gear": ["mace"] },
+    { "id": "novice", "m": "Novize", "f": "Novizin", "scenes": ["temple"], "weight": 2, "template": "acolyte", "skills": ["rel"], "gear": ["club"] },
+    { "id": "pilgrim", "m": "Pilger", "f": "Pilgerin", "scenes": ["temple", "road"], "weight": 3, "template": "commoner", "skills": ["rel"], "gear": ["quarterstaff"] },
+    { "id": "healer", "m": "Heiler", "f": "Heilerin", "scenes": ["temple", "street"], "weight": 1, "template": "scholar", "skills": ["med", "nat"], "gear": ["dagger"] },
+    { "id": "sailor", "m": "Matrose", "f": "Matrosin", "scenes": ["harbor", "tavern"], "weight": 3, "template": "laborer", "skills": ["ath", "acr"], "gear": ["dagger"] },
+    { "id": "dockworker", "m": "Hafenarbeiter", "f": "Hafenarbeiterin", "scenes": ["harbor"], "weight": 3, "template": "laborer", "skills": ["ath"], "gear": ["club"] },
+    { "id": "fisher", "m": "Fischer", "f": "Fischerin", "scenes": ["harbor", "market"], "weight": 2, "template": "commoner", "skills": ["nat", "sur"], "gear": ["spear"] },
+    { "id": "captain", "m": "Kapitän", "f": "Kapitänin", "scenes": ["harbor"], "unique": true, "weight": 1, "template": "veteran", "skills": ["ath", "itm"], "gear": ["scimitar", "leather"] },
+    { "id": "noble", "m": "Adliger", "f": "Adlige", "scenes": ["manor"], "unique": true, "weight": 1, "template": "noble", "skills": ["his", "ins", "per"], "gear": ["rapier"] },
+    { "id": "servant", "m": "Diener", "f": "Dienerin", "scenes": ["manor"], "weight": 4, "template": "commoner", "skills": ["ins"], "gear": [] },
+    { "id": "scholar", "m": "Gelehrter", "f": "Gelehrte", "scenes": ["manor", "temple", "street"], "weight": 1, "template": "scholar", "skills": ["arc", "his"], "gear": ["dagger"] },
+    { "id": "butler", "m": "Haushofmeister", "f": "Haushofmeisterin", "scenes": ["manor"], "unique": true, "weight": 1, "template": "commoner", "skills": ["ins", "his"], "gear": [] },
+    { "id": "hunter", "m": "Jäger", "f": "Jägerin", "scenes": ["road", "tavern", "market"], "weight": 1, "template": "scout", "skills": ["sur", "nat", "ste"], "gear": ["shortbow", "dagger", "leather"] },
+    { "id": "peddler", "m": "Hausierer", "f": "Hausiererin", "scenes": ["road", "street"], "weight": 2, "template": "commoner", "skills": ["per", "dec"], "gear": ["dagger"] },
+    { "id": "bandit", "m": "Wegelagerer", "f": "Wegelagerin", "scenes": ["road"], "weight": 1, "template": "bandit", "skills": ["ste", "itm"], "gear": ["scimitar", "lightcrossbow", "leather"] }
+  ],
+  "build": ["hager", "stämmig", "drahtig", "rundlich", "hochgewachsen", "klein und zäh", "breitschultrig", "schlaksig", "leicht gebeugt", "kräftig", "zierlich", "wohlgenährt", "sehnig", "untersetzt", "athletisch"],
+  "appearance": [
+    "eine schiefe, mehrfach gebrochene Nase", "Sommersprossen im ganzen Gesicht", "eine lange Narbe über der Wange", "auffallend buschige Augenbrauen", "ein fehlender Schneidezahn", "verschiedenfarbige Augen", "tiefe Lachfältchen", "eine Tätowierung am Hals", "rissige, schwielige Hände", "ein Muttermal über der Lippe", "abstehende Ohren", "ein goldener Ohrring", "eine Augenklappe", "sehr blasse Haut", "von der Sonne gegerbte Haut", "ein gepflegter, geflochtener Bart", "ein fehlender kleiner Finger", "eine Brandnarbe am Unterarm", "stets gerötete Wangen", "ein durchdringender Blick", "ein schiefes Lächeln", "auffällig weiße Zähne", "tiefe Augenringe", "ein Doppelkinn", "eine Hasenscharte", "kunstvoll bemalte Fingernägel", "ein Holzbein", "ein nervöses Augenzucken", "eine Glatze mit Tätowierung", "Pockennarben im Gesicht"
+  ],
+  "hair": [
+    "kurzgeschorenes graues Haar", "einen wilden roten Lockenkopf", "einen streng geflochtenen Zopf", "fettiges, strähniges Haar", "eine spiegelnde Glatze", "schulterlanges schwarzes Haar", "einen silbernen Pferdeschwanz", "zerzaustes, strohblondes Haar", "kunstvoll hochgestecktes Haar", "einen kahlrasierten Kopf mit Stoppeln", "dichtes, lockiges braunes Haar", "Haar in Farbe von Kupfer", "ergrautes Haar mit einer weißen Strähne", "Haar, das unter einer Mütze versteckt ist", "lange, sorgfältig gekämmte Haare"
+  ],
+  "clothing": [
+    "eine fleckige Lederschürze", "einen abgewetzten Reisemantel", "auffällig bunte, geflickte Kleidung", "teure, aber unpassende Kleidung", "eine verblichene Uniform", "einen breitkrempigen Hut mit Feder", "schlichte, saubere Leinenkleidung", "zu große Stiefel", "einen Schal, obwohl es warm ist", "Kleidung mit vielen Taschen", "ein Amulett eines Gottes", "Arbeitskleidung voller Mehlstaub", "einen samtenen Umhang mit Mottenlöchern", "eine Weste mit glänzenden Knöpfen", "barfuß und in Lumpen"
+  ],
+  "personality": [
+    "misstrauisch gegenüber Fremden", "herzlich und geschwätzig", "geizig bis auf den letzten Kupferling", "überaus hilfsbereit", "leicht reizbar", "abergläubisch", "neugierig und ein bisschen aufdringlich", "schüchtern und wortkarg", "prahlerisch", "melancholisch", "zynisch, aber ehrlich", "fromm und moralisch streng", "verträumt und vergesslich", "übertrieben höflich", "derb und direkt", "ängstlich", "gerissen und berechnend", "fröhlich, egal was passiert", "stolz auf die eigene Herkunft", "klatschsüchtig", "ungeduldig", "loyal gegenüber Freunden", "streitlustig", "romantisch veranlagt", "pedantisch und ordnungsliebend", "abenteuerlustig", "gutgläubig", "sarkastisch", "großzügig", "nachtragend"
+  ],
+  "mannerism": [
+    "spricht auffällig laut", "flüstert ständig", "kaut auf einem Strohhalm", "trommelt mit den Fingern", "beendet Sätze mit einer Frage", "lacht über die eigenen Witze", "zitiert ständig Sprichwörter", "verwechselt gerne Fremdwörter", "nennt alle „Schätzchen“", "kratzt sich am Bart oder Kinn", "schaut nie in die Augen", "starrt viel zu lange", "summt ständig ein Lied", "zählt immer wieder Münzen", "spricht von sich in der dritten Person", "spuckt beim Reden", "redet mit den Händen", "seufzt theatralisch", "gähnt oft und ausgiebig", "nickt zu allem", "erzählt ungefragt von früher", "spricht mit starkem Dialekt", "korrigiert die Grammatik anderer", "riecht stark nach Zwiebeln", "zwinkert verschwörerisch"
+  ],
+  "motivation": [
+    "will genug Geld für eine eigene Werkstatt sparen", "sucht ein verschwundenes Familienmitglied", "möchte endlich die Stadt verlassen", "will eine alte Schuld begleichen", "sucht die große Liebe", "will den Ruf der Familie wiederherstellen", "möchte einfach nur in Ruhe gelassen werden", "träumt davon, selbst Abenteuer zu erleben", "will einem Rivalen eins auswischen", "sucht jemanden, der ein Paket ausliefert", "will die Kinder gut versorgt wissen", "möchte bei den Göttern Vergebung finden", "will Teil der Stadtwache werden", "sammelt Geschichten für ein Buch", "möchte einen alten Freund wiederfinden", "will ein gestohlenes Erbstück zurück", "hofft auf eine Beförderung", "möchte ein Geheimnis um jeden Preis bewahren", "sucht Rache für ein altes Unrecht", "will reich heiraten"
+  ],
+  "secret": [
+    "schuldet der Diebesgilde Geld", "war früher selbst Abenteurer", "ist heimlich in eine adelige Person verliebt", "hat einen Mord beobachtet und schweigt", "verkauft Informationen an Schmuggler", "ist eigentlich von adeligem Blut", "hat eine verbotene Gottheit im Herzen", "versteckt eine gestohlene Karte", "ist gesuchter Deserteur", "panscht heimlich Wein mit Wasser", "kann einfache Magie wirken", "wird erpresst", "hat einen Zwilling, der Verbrechen begeht", "kennt einen geheimen Tunnel unter der Stadt", "spioniert für eine fremde Macht", "hat einen Fluch auf sich geladen", "hat das Familienvermögen verspielt", "ist an einer seltsamen Krankheit erkrankt", "hat ein Kind, von dem niemand weiß", "kein besonderes Geheimnis, nur ein schlechtes Gewissen"
+  ],
+  "mood": [
+    "gut gelaunt", "gereizt", "müde", "angetrunken", "nervös", "trauernd", "aufgeregt", "gelangweilt", "misstrauisch", "verliebt", "in Eile", "nachdenklich", "wütend auf jemanden", "zufrieden", "ängstlich"
+  ],
+  "rumor": [
+    "In der alten Mühle soll es nachts spuken.", "Ein Händler hat angeblich einen Drachenzahn gekauft.", "Die Stadtwache wird von einem Verbrecherfürsten bezahlt.", "Im Wald wurden seltsame Lichter gesehen.", "Der Brunnen am Marktplatz soll Wünsche erfüllen.", "Eine Karawane ist spurlos verschwunden.", "Der Bürgermeister hat Spielschulden.", "In den Kanälen lebt etwas Großes.", "Jemand bietet viel Gold für alte Bücher.", "Ein Kult trifft sich im alten Leuchtturm.", "Die Ernte ist schlecht, weil eine Hexe die Felder verflucht hat.", "Auf der Nordstraße treiben Banditen ihr Unwesen.", "Ein Adliger sucht verzweifelt nach einem verschwundenen Ring.", "Der Tempel versteckt ein Relikt im Keller.", "Wölfe sind diesen Winter ungewöhnlich mutig.", "Ein Fremder hat mit Münzen aus einem untergegangenen Reich bezahlt.", "Im Sumpf soll eine alte Ruine aufgetaucht sein.", "Die Zwerge in den Bergen haben einen Stollen versiegelt.", "Der Wirt wässert das Bier, das weiß jeder.", "Nachts verschwinden Hühner, aber keiner hat etwas gesehen."
+  ],
+  "ageLabels": {
+    "young": "jung",
+    "adult": "erwachsen",
+    "middle": "mittleren Alters",
+    "old": "alt",
+    "venerable": "greis"
+  },
+  "pronouns": {
+    "m": "Er",
+    "f": "Sie"
+  }
+}

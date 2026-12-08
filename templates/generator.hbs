@@ -1,0 +1,142 @@
+<div class="tf-generator">
+  <nav class="tf-tabs">
+    <button type="button" data-action="tab" data-tab="volk"><i class="fa-solid fa-people-group"></i> {{localize "TAVERNFOLK.Tabs.Volk"}}</button>
+    <button type="button" data-action="tab" data-tab="combat"><i class="fa-solid fa-khanda"></i> {{localize "TAVERNFOLK.Tabs.Combat"}}</button>
+  </nav>
+
+  <p class="tf-rules">
+    <i class="fa-solid fa-book"></i> {{rules}}
+    {{#if isGM}}<a data-action="openSettings"><i class="fa-solid fa-gear"></i></a>{{/if}}
+  </p>
+
+  {{!-- ===================== VOLK ===================== --}}
+  <section data-tab-content="volk">
+    <p class="hint">{{localize "TAVERNFOLK.Volk.Intro"}}</p>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Count"}}</label>
+      <input type="number" name="volk.count" value="5" min="1" max="100" step="1">
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Scene"}}</label>
+      <select name="volk.scene">
+        {{#each scenes}}<option value="{{value}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Occupation"}}</label>
+      <select name="volk.occupation">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        {{#each occupations}}<option value="{{value}}" data-scenes="{{scenes}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Species"}}</label>
+      <select name="volk.species">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        {{#each volkSpecies}}<option value="{{value}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Gender"}}</label>
+      <select name="volk.gender">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        <option value="m">{{localize "TAVERNFOLK.Gender.m"}}</option>
+        <option value="f">{{localize "TAVERNFOLK.Gender.f"}}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Disposition"}}</label>
+      <select name="volk.disposition">
+        {{#each dispositions}}<option value="{{value}}" {{#if (eq value @root.neutral)}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <button type="button" class="tf-create" data-action="createVolk">
+      <i class="fa-solid fa-dice"></i> {{localize "TAVERNFOLK.Volk.Create"}}
+    </button>
+  </section>
+
+  {{!-- ===================== KAMPF-READY ===================== --}}
+  <section data-tab-content="combat" hidden>
+    <p class="hint">{{localize "TAVERNFOLK.Combat.Intro"}}</p>
+
+    {{#if hasClasses}}
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Count"}}</label>
+      <input type="number" name="combat.count" value="1" min="1" max="20" step="1">
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Class"}}</label>
+      <select name="combat.class">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        {{#each classes}}<option value="{{value}}" data-identifier="{{identifier}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Subclass"}}</label>
+      <select name="combat.subclass">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        <option value="none">{{localize "TAVERNFOLK.None"}}</option>
+        {{#each subclasses}}<option value="{{value}}" data-class="{{classIdentifier}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Level"}}</label>
+      <select name="combat.level">
+        <option value="random">{{localize "TAVERNFOLK.Combat.RandomLevel"}}</option>
+        {{#each levels}}<option value="{{this}}" {{#if (eq this 5)}}selected{{/if}}>{{this}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Species"}}</label>
+      <select name="combat.species">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        {{#each species}}<option value="{{value}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Background"}}</label>
+      <select name="combat.background">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        <option value="none">{{localize "TAVERNFOLK.None"}}</option>
+        {{#each backgrounds}}<option value="{{value}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Gender"}}</label>
+      <select name="combat.gender">
+        <option value="random">{{localize "TAVERNFOLK.Random"}}</option>
+        <option value="m">{{localize "TAVERNFOLK.Gender.m"}}</option>
+        <option value="f">{{localize "TAVERNFOLK.Gender.f"}}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "TAVERNFOLK.Field.Disposition"}}</label>
+      <select name="combat.disposition">
+        {{#each dispositions}}<option value="{{value}}" {{#if (eq value @root.hostile)}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    <p class="hint">{{localize "TAVERNFOLK.Combat.Hint"}}</p>
+
+    <button type="button" class="tf-create" data-action="createCombat">
+      <i class="fa-solid fa-shield-halved"></i> {{localize "TAVERNFOLK.Combat.Create"}}
+    </button>
+    {{else}}
+    <p class="tf-warning">{{localize "TAVERNFOLK.Notify.NoClasses"}}</p>
+    {{/if}}
+  </section>
+</div>

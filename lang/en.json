@@ -1,0 +1,137 @@
+{
+  "TAVERNFOLK": {
+    "Title": "Tavernfolk",
+    "OpenButton": "Tavernfolk",
+    "Random": "Random",
+    "None": "None",
+    "RulesActive": "Active rules: {rules}",
+    "Rules": {
+      "2014": "D&D 2014 (Legacy)",
+      "2024": "D&D 2024 (Modern)",
+      "all": "All rules"
+    },
+    "Tabs": {
+      "Volk": "Folk",
+      "Combat": "Combat-Ready"
+    },
+    "Volk": {
+      "Title": "Folk",
+      "Intro": "Simple, randomly rolled NPCs to fill a room: innkeepers, guests, merchants, guards and more.",
+      "Create": "Create folk"
+    },
+    "Combat": {
+      "Title": "Combat-Ready",
+      "Intro": "Fight-ready NPCs with class, subclass, level, features, spells and gear from your compendiums.",
+      "Create": "Create fighters",
+      "RandomLevel": "Random (1–10)",
+      "Hint": "Level-ups run automatically through the dnd5e advancement system. High levels may take a few seconds."
+    },
+    "Field": {
+      "Count": "Count",
+      "Scene": "Location / scene",
+      "Occupation": "Occupation",
+      "Species": "Species",
+      "Gender": "Gender",
+      "Disposition": "Token disposition",
+      "Class": "Class",
+      "Subclass": "Subclass",
+      "Level": "Level",
+      "Background": "Background"
+    },
+    "Gender": {
+      "m": "male",
+      "f": "female"
+    },
+    "Disposition": {
+      "Friendly": "Friendly",
+      "Neutral": "Neutral",
+      "Hostile": "Hostile",
+      "Secret": "Secret"
+    },
+    "Bio": {
+      "Look": "Appearance",
+      "LookText": "{pronoun}: {build}; {appearance}; {hair}; wears {clothing}.",
+      "Roleplay": "Roleplaying",
+      "Personality": "Personality",
+      "Mannerism": "Mannerism",
+      "Mood": "Mood",
+      "Motivation": "Goal",
+      "GMOnly": "GM only",
+      "Secret": "Secret",
+      "Rumor": "Knows the rumor",
+      "ClassLevel": "Class & level",
+      "Spells": "Prepared spells",
+      "Warnings": "Creation notes"
+    },
+    "Species": {
+      "human": "Human",
+      "dwarf": "Dwarf",
+      "elf": "Elf",
+      "halfling": "Halfling",
+      "gnome": "Gnome",
+      "dragonborn": "Dragonborn",
+      "tiefling": "Tiefling",
+      "orc": "Orc",
+      "goliath": "Goliath",
+      "aasimar": "Aasimar"
+    },
+    "Notify": {
+      "VolkCreated": "Created {count} folk NPC(s).",
+      "CombatCreated": "Created {count} combat NPC(s).",
+      "NoClasses": "Tavernfolk: No classes for the active rules were found in the selected compendiums. Check the module settings.",
+      "Working": "Tavernfolk is creating NPCs …",
+      "Error": "Tavernfolk: Error while creating: {error}"
+    },
+    "Settings": {
+      "Packs": {
+        "Name": "Compendiums",
+        "Label": "Choose compendiums",
+        "Hint": "Choose which Item compendiums provide classes, subclasses, species, backgrounds, spells and equipment.",
+        "Title": "Tavernfolk: Compendiums",
+        "Intro": "Only content from checked compendiums is used. Content is additionally filtered by rules version ({rules}).",
+        "SelectAll": "All",
+        "SelectNone": "None",
+        "SelectRules": "Matching rules only",
+        "System": "System",
+        "Empty": "No relevant content",
+        "Save": "Save"
+      },
+      "Contents": {
+        "class": "Classes",
+        "subclass": "Subclasses",
+        "race": "Species",
+        "background": "Backgrounds",
+        "spell": "Spells",
+        "gear": "Equipment"
+      },
+      "RulesMode": {
+        "Name": "Rules version",
+        "Hint": "Which rules version to use. \"Automatic\" follows the world's dnd5e setting.",
+        "auto": "Automatic (world setting)",
+        "2024": "Always D&D 2024 (Modern)",
+        "2014": "Always D&D 2014 (Legacy)",
+        "all": "Mix both"
+      },
+      "FolderName": {
+        "Name": "Folder",
+        "Hint": "Name of the actor folder for created NPCs. Leave empty to not use a folder."
+      },
+      "AbilityMethod": {
+        "Name": "Ability scores (Combat-Ready)",
+        "Hint": "How ability scores of combat-ready NPCs are determined.",
+        "standard": "Standard array (15, 14, 13, 12, 10, 8)",
+        "roll": "Roll (4d6, drop lowest)"
+      },
+      "HpMode": {
+        "Name": "Hit points (Combat-Ready)",
+        "Hint": "Hit points per level after the first.",
+        "avg": "Average",
+        "max": "Maximum"
+      },
+      "OpenSheet": {
+        "Name": "Open sheet",
+        "Hint": "Open the sheet when exactly one NPC was created."
+      }
+    }
+  }
+}

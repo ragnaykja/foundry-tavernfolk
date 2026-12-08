@@ -2,10 +2,14 @@
   "id": "tavernfolk",
   "title": "Tavernfolk",
   "description": "NPCs auf Knopfdruck für D&D 5e: Volk zum Füllen von Tavernen, Märkten und Straßen sowie kampfbereite NPCs mit Klasse, Subklasse, Level, Features, Zaubern und Ausrüstung aus deinen Kompendien.",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "authors": [
     {
       "name": "Ragna",
+      "url": "https://github.com/ragnaykja"
+    },
+    {
+      "name": "ragnaykja",
       "url": "https://github.com/ragnaykja"
     }
   ],
@@ -24,11 +28,23 @@
       }
     ]
   },
-  "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/tavernfolk.css"],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/tavernfolk.css"
+  ],
   "languages": [
-    { "lang": "de", "name": "Deutsch", "path": "lang/de.json" },
-    { "lang": "en", "name": "English", "path": "lang/en.json" }
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
   ],
   "url": "https://github.com/ragnaykja/foundry-tavernfolk",
   "manifest": "https://github.com/ragnaykja/foundry-tavernfolk/releases/latest/download/module.json",

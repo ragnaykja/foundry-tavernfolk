@@ -65,3 +65,8 @@ Szenen: `any`, `tavern`, `market`, `street`, `temple`, `harbor`, `manor`, `road`
 
 - Foundry VTT v13 oder v14
 - dnd5e 5.3 oder neuer (getestet gegen den Code von dnd5e 6.1)
+
+## Contributors
+
+- Ragna
+- [ragnaykja](https://github.com/ragnaykja)

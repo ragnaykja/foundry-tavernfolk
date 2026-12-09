@@ -135,6 +135,18 @@
       "OpenSheet": {
         "Name": "Open sheet",
         "Hint": "Open the sheet when exactly one NPC was created."
+      },
+      "TokenArt": {
+        "Name": "Portraits & tokens",
+        "Hint": "Gives generated NPCs a matching portrait by occupation or class and gender. Without a match a fallback is used (similar occupation, class icon, default image)."
+      },
+      "TokenRing": {
+        "Name": "Token ring",
+        "Hint": "Shows portraits inside Foundry's dynamic token ring, coloured by disposition."
+      },
+      "TokenFolder": {
+        "Name": "Custom token folder",
+        "Hint": "Optional. Your own images take priority over the bundled ones. File names: <occupation|class>-<m|f>[-<species>]-<n>.webp, e.g. innkeeper-f-1.webp or smith-m-dwarf-2.webp – directly in the folder or in volk/ and kampf/ subfolders."
       }
     },
     "Subtitle": "NPCs at the push of a button",

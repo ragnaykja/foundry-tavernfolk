@@ -3,6 +3,7 @@ import { HeadlessAdvancer } from "./advancer.mjs";
 import { gearItems } from "./volk.mjs";
 import { loadContent, rollAge, rollPersona, biographyHTML, ABILITIES } from "./content.mjs";
 import { nameSetsFor, generateName } from "./names.mjs";
+import { pickTokenArt, tokenTextureData } from "./tokens.mjs";
 import {
   MODULE_ID, t, pick, pickMany, randInt, roll4d6DropLowest, abilityMod, ensureFolder
 } from "./util.mjs";
@@ -136,20 +137,23 @@ export async function createCombatant(options = {}) {
   const profile = profileFor(classEntry, classDoc);
   const abilities = rollAbilities(profile.abilities, game.settings.get(MODULE_ID, "abilityMethod"));
   const disposition = options.disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE;
+  const art = await pickTokenArt({
+    kind: "kampf", key: classEntry.identifier, gender, species: nameSets[0], fallbackImg: classDoc?.img
+  });
 
   // --- Build the actor in memory ---------------------------------------------------------------
   const actor = new Actor.implementation({
     _id: foundry.utils.randomID(),
     name,
     type: "character",
-    img: classDoc?.img ?? "icons/svg/mystery-man.svg",
+    img: art.src,
     system: { abilities },
     prototypeToken: {
       name,
       disposition,
       actorLink: false,
       displayName: CONST.TOKEN_DISPLAY_MODES.HOVER,
-      texture: { src: classDoc?.img ?? "icons/svg/mystery-man.svg" }
+      ...tokenTextureData(art)
     }
   });
 
@@ -229,7 +233,7 @@ export async function createCombatant(options = {}) {
   const created = await Actor.implementation.create(data, { keepId: true });
   // dnd5e forces player-character token defaults on new characters; restore NPC-style token settings.
   await created?.update({
-    prototypeToken: { actorLink: false, disposition, sight: { enabled: false } }
+    prototypeToken: { actorLink: false, disposition, sight: { enabled: false }, ...tokenTextureData(art) }
   });
   if ( advancer.log.length ) console.warn(`${MODULE_ID} | ${name}:`, advancer.log);
   return created;

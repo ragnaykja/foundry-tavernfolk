@@ -135,6 +135,18 @@
       "OpenSheet": {
         "Name": "Bogen öffnen",
         "Hint": "Öffnet den Charakterbogen, wenn genau ein NPC erschaffen wurde."
+      },
+      "TokenArt": {
+        "Name": "Porträts & Tokens",
+        "Hint": "Gibt erschaffenen NPCs ein passendes Porträt nach Beruf bzw. Klasse und Geschlecht. Ohne passendes Bild greift ein Ersatz (ähnlicher Beruf, Klassen-Icon, Standardbild)."
+      },
+      "TokenRing": {
+        "Name": "Token-Ring",
+        "Hint": "Zeigt Porträts im dynamischen Token-Ring von Foundry an, eingefärbt nach Gesinnung."
+      },
+      "TokenFolder": {
+        "Name": "Eigener Token-Ordner",
+        "Hint": "Optional. Eigene Bilder haben Vorrang vor den mitgelieferten. Dateinamen: <beruf|klasse>-<m|f>[-<spezies>]-<nr>.webp, z. B. innkeeper-f-1.webp oder smith-m-dwarf-2.webp – direkt im Ordner oder in den Unterordnern volk/ und kampf/."
       }
     },
     "Subtitle": "NPCs auf Knopfdruck",

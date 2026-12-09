@@ -1,5 +1,6 @@
 import { MODULE_ID, t } from "./util.mjs";
 import { Library, candidatePacks, selectedPackIds, activeRules } from "./library.mjs";
+import { resetTokenCache } from "./tokens.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -72,6 +73,35 @@ export function registerSettings() {
       avg: "TAVERNFOLK.Settings.HpMode.avg",
       max: "TAVERNFOLK.Settings.HpMode.max"
     }
+  });
+
+  game.settings.register(MODULE_ID, "tokenArt", {
+    name: "TAVERNFOLK.Settings.TokenArt.Name",
+    hint: "TAVERNFOLK.Settings.TokenArt.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
+  game.settings.register(MODULE_ID, "tokenRing", {
+    name: "TAVERNFOLK.Settings.TokenRing.Name",
+    hint: "TAVERNFOLK.Settings.TokenRing.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
+  game.settings.register(MODULE_ID, "tokenFolder", {
+    name: "TAVERNFOLK.Settings.TokenFolder.Name",
+    hint: "TAVERNFOLK.Settings.TokenFolder.Hint",
+    scope: "world",
+    config: true,
+    type: String,
+    filePicker: "folder",
+    default: "",
+    onChange: () => resetTokenCache()
   });
 
   game.settings.register(MODULE_ID, "openSheet", {

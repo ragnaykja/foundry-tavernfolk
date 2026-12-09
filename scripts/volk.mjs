@@ -2,6 +2,7 @@ import { Library } from "./library.mjs";
 import { loadContent, TEMPLATES, ABILITIES, rollAge, rollPersona, biographyHTML } from "./content.mjs";
 import { nameSetsFor, generateName, NAME_SETS } from "./names.mjs";
 import { MODULE_ID, t, pick, pickWeighted, randInt, abilityMod, ensureFolder } from "./util.mjs";
+import { pickTokenArt, tokenTextureData, volkFallbackKeys } from "./tokens.mjs";
 
 /** The language each name set speaks besides Common. */
 const SPECIES_LANGUAGE = {
@@ -131,11 +132,14 @@ async function buildVolkData({ lib, name, role, occ, sp, nameSet, g, age, person
   const biography = biographyHTML({
     name, role, speciesName: sp.label, age, persona, pronoun: content.pronouns?.[g] ?? ""
   });
+  const art = await pickTokenArt({
+    kind: "volk", key: occ.id, gender: g, species: nameSet, fallbackKeys: volkFallbackKeys(occ.id)
+  });
 
   return {
     name,
     type: "npc",
-    img: "icons/svg/mystery-man.svg",
+    img: art.src,
     folder: folder?.id ?? null,
     system: {
       abilities,
@@ -154,7 +158,7 @@ async function buildVolkData({ lib, name, role, occ, sp, nameSet, g, age, person
       disposition,
       actorLink: false,
       displayName: CONST.TOKEN_DISPLAY_MODES.HOVER,
-      texture: { src: "icons/svg/mystery-man.svg" }
+      ...tokenTextureData(art)
     },
     flags: { [MODULE_ID]: { kind: "volk", occupation: occ.id, role } }
   };

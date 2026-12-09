@@ -49,6 +49,32 @@ Für jedes Volk gibt es eine eigene Namensliste mit 50 männlichen, 50 weibliche
 
 Die Listen liegen in `data/names/*.json` und lassen sich leicht erweitern.
 
+## Porträts & Tokens
+
+Tavernfolk bringt 100 Porträts mit: jeder der 37 Volk-Berufe und jede der 13 Klassen je einmal männlich und weiblich. Die Bilder liegen als 384-px-WebP in `assets/tokens/` (zusammen ca. 2,4 MB) und werden im dynamischen Token-Ring von Foundry angezeigt, eingefärbt nach Gesinnung.
+
+**Eigene Bilder:** In den Einstellungen lässt sich ein eigener Token-Ordner wählen. Bilder dort haben Vorrang. Dateinamen:
+
+```text
+<beruf|klasse>-<m|f>[-<spezies>]-<nr>.webp
+innkeeper-f-1.webp
+smith-m-dwarf-2.webp
+paladin-m-3.png
+```
+
+Die Dateien können direkt im Ordner oder in den Unterordnern `volk/` und `kampf/` liegen. Mehrere Nummern pro Beruf werden zufällig verteilt.
+
+**Fallback**, wenn kein passendes Bild existiert:
+
+1. eigener Ordner, dann mitgelieferte Bilder: Beruf/Klasse + Geschlecht + Spezies, dann ohne Spezies
+2. dasselbe mit dem anderen Geschlecht
+3. Volk: ähnlicher Beruf (Gast, Reisender, Diener) · Kampf-Ready: Klassen-Icon aus dem Kompendium (z. B. für Homebrew-Klassen)
+4. Foundry-Standardbild
+
+Ohne Treffer bleibt der Token-Ring aus, damit Icons nicht abgeschnitten werden. Porträts und Ring lassen sich in den Einstellungen abschalten.
+
+Die Porträts wurden von Ragna mit KI erstellt und dürfen zusammen mit dem Modul verwendet werden.
+
 ## Makro-API
 
 ```js
